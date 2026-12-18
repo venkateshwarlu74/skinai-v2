@@ -1,0 +1,26 @@
+{
+ "_note": "General patient-education text. DRAFT: to be reviewed by a dermatologist before any demonstration to patients.",
+ "always": "Do not apply steroid creams (or mixed 'combination' creams) without a doctor's advice; they can make fungal infections worse and damage the skin. Seek care promptly for fever, pain, rapidly spreading redness, blisters, bleeding, or any lesion in a child that worries you.",
+ "general": "The app could not narrow this down confidently. Many skin conditions look alike in photos. Please show the skin to a dermatologist.",
+ "sub": {
+  "Infectious skin conditions -Fungal": "Fungal infections (ringworm/tinea, candida, tinea versicolor) are very common in India, especially in hot, humid weather and in skin folds. They are contagious and need the correct antifungal treatment for the full course. Using steroid or 'combination' creams can make them spread and become hard to treat. Keep the area dry; do not share towels or clothes.",
+  "Pigmentary Disorders": "Pigmentary conditions change skin colour (white patches such as vitiligo, or darker patches such as melasma). Most are not contagious. Correct diagnosis matters because treatments differ; sun protection often helps. Avoid unprescribed bleaching or steroid creams on the face.",
+  "Inflammatory skin diseases (Eczema and Dermatitis)": "Eczema and dermatitis cause itchy, red or dark, sometimes scaly or oozing skin. Triggers include irritants, allergens, dryness and scratching. Gentle cleansing and regular moisturisers help; a doctor can confirm the type and advise treatment.",
+  "Inflammatory skin diseases (Other)": "This group includes several non-infectious inflammatory conditions (for example urticaria, xerosis, photodermatitis). They are not contagious, but the cause needs to be identified by a doctor.",
+  "Inflammatory skin diseases (Psoriasis and Lichenoid disorders)": "Psoriasis and lichen planus are long-term, non-contagious inflammatory conditions. They can be controlled well with treatment from a dermatologist.",
+  "Sebacious Glands and Acneiform Disorders": "Acne and related conditions affect the oil glands, commonly on the face, chest and back. Avoid squeezing. Severe or scarring acne should be treated early by a dermatologist. Steroid creams on the face can cause acne-like eruptions.",
+  "Infectious skin conditions -Parasitic": "Scabies is a contagious mite infestation causing intense itching, often worse at night, typically between fingers, wrists, waist and genitals. All household members usually need treatment at the same time, and clothes and bedding should be washed.",
+  "Infectious skin conditions -Bacterial": "Bacterial skin infections (such as impetigo, boils or pyoderma) may need antibiotics. Seek care soon, especially with fever, pain or spreading redness.",
+  "Other skin disorders": "This falls into a varied group of skin conditions. A dermatologist's examination is needed for a diagnosis.",
+  "Hair Disorders": "Hair and scalp conditions (for example patchy hair loss) have many causes. A dermatologist can examine the scalp and advise treatment.",
+  "Infectious skin conditions -Viral": "Viral skin infections (for example warts, molluscum, herpes zoster) need a doctor's assessment; some are contagious and some need early treatment.",
+  "Inflammatory skin diseases + Infectious skin conditions -Bacterial": "This looks like an inflamed skin condition with possible secondary bacterial infection (for example infected eczema). See a doctor; it may need both anti-inflammatory and antibacterial treatment.",
+  "Keratanisation Disorders": "Keratinisation disorders cause thick or scaly skin (for example on palms and soles). They are not contagious. A dermatologist can confirm the type.",
+  "Neoplasms and tumors": "This may be a skin growth. Any new, changing, bleeding or non-healing growth must be examined by a doctor promptly.",
+  "No Definite Diagnosis": "A definite diagnosis could not be suggested. Please consult a dermatologist.",
+  "Infectious skin conditions -Parasitic +  Infectious skin conditions -Bacterial": "Scabies with possible secondary bacterial infection. Household treatment and a doctor's review are needed.",
+  "Infectious skin conditions -Fungal + Infectious skin conditions -Bacterial": "Fungal infection with possible secondary bacterial infection. A doctor should advise treatment.",
+  "Inflammatory skin diseases + Infectious skin conditions -Fungal": "An inflammatory condition with possible fungal infection. Do not self-treat with steroid creams; see a doctor.",
+  "Infectious skin conditions -Leprosy": "Some patches can be signs of leprosy, which is curable with free treatment under the national programme. Please get examined by a doctor, especially for patches with reduced sensation."
+ }
+}

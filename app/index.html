@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3b5a">
+<title>SKIN.AI v2 (research prototype)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">SKIN.AI <span>v2</span></div>
+  <div id="modelBadge" class="badge">loading…</div>
+</header>
+
+<!-- 0. Consent / disclaimer -->
+<section id="s-intro" class="screen active">
+  <h1>Skin condition triage (research prototype)</h1>
+  <div class="warn">
+    <b>Not a diagnosis.</b> This app is a research prototype for common skin conditions seen in Indian clinics.
+    It can be wrong. Always consult a qualified dermatologist. Do not use it for emergencies, children's rashes with fever,
+    rapidly spreading lesions, or changing moles.
+  </div>
+  <ul class="small">
+    <li>Photos are analysed <b>on this phone only</b>. Nothing is uploaded.</li>
+    <li>If you photograph a patient, ask for their permission first and avoid faces and identifying marks.</li>
+    <li>For academic, non-commercial research use only.</li>
+  </ul>
+  <label class="check"><input type="checkbox" id="agree"> I understand and agree</label>
+  <button id="btnStart" disabled>Start</button>
+</section>
+
+<!-- 1. Photos -->
+<section id="s-photo" class="screen">
+  <h2>1. Take 1–3 photos of the <u>same</u> skin problem</h2>
+  <p class="small">Good light (daylight, no flash glare), about 15–30 cm away, lesion in the centre and in focus.
+    Extra photos from slightly different angles improve the result.</p>
+  <div id="thumbs"></div>
+  <div class="row">
+    <label class="btn"><input type="file" id="cam" accept="image/*" capture="environment" hidden>📷 Camera</label>
+    <label class="btn sec"><input type="file" id="gal" accept="image/*" multiple hidden>🖼 Gallery</label>
+  </div>
+  <div id="qualityMsg" class="small"></div>
+  <button id="btnToSite" disabled>Next: body site</button>
+</section>
+
+<!-- 2. Body site -->
+<section id="s-site" class="screen">
+  <h2>2. Where on the body is it?</h2>
+  <div id="sites" class="grid"></div>
+  <button id="btnAnalyse" disabled>Analyse</button>
+  <button class="link" data-back="s-photo">◀ Back</button>
+</section>
+
+<!-- 3. Result -->
+<section id="s-result" class="screen">
+  <h2>Result</h2>
+  <div id="resMain" class="result"></div>
+  <div id="resTop" class="small"></div>
+  <div id="resEdu" class="edu"></div>
+  <div class="warn small">This is not a diagnosis. Please show the photos to a dermatologist.</div>
+  <a id="btnMaps" class="btn" target="_blank" rel="noopener">📍 Find a dermatologist near me</a>
+  <button class="sec" id="btnNew">New case</button>
+  <details class="small"><summary>Technical details</summary><pre id="resDebug"></pre></details>
+</section>
+
+<footer class="small">Model trained on DermaCon-IN (CC BY-NC-SA 4.0). Research prototype — not a medical device.</footer>
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

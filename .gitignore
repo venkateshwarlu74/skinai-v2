@@ -1,0 +1,6 @@
+*.onnx
+*.pt
+*.pth
+cache/
+data_external/
+__pycache__/
