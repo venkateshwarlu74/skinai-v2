@@ -2,6 +2,11 @@
 thresholds and the image-quality gate. Values that come from training (lambdas, thresholds) are read from an
 evaluate.py JSON when given; otherwise placeholders are written and the file is marked "placeholder": true.
   python export_app_config.py [--eval ../results/eval/prop_mnv3_eval.json] [--model_file model.onnx --model_name ...]
+                              [--fold 2] [--site_lambda 0]
+--fold: take the fallback thresholds (and site lambdas) of the fold model that the app ships, not the median over folds.
+--site_lambda: override every site-prior weight. The app config of 19 Dec 2026 uses 0: the prior gave no measurable
+  benefit (manuscript 3.3), and evaluate.py chose the fallback thresholds on probabilities WITHOUT the prior, so the
+  app reproduces exactly the evaluated pipeline (pooling + fallback on the network's own probabilities).
 """
 import argparse, collections, json, os
 import numpy as np
@@ -12,6 +17,8 @@ ap = argparse.ArgumentParser()
 ap.add_argument("--eval", default=None)
 ap.add_argument("--model_file", default="model.onnx")
 ap.add_argument("--model_name", default="SKIN.AI v2")
+ap.add_argument("--fold", default=None, help="fold whose thresholds/lambdas to use (default: median over folds)")
+ap.add_argument("--site_lambda", type=float, default=None, help="override all site-prior weights")
 a = ap.parse_args()
 here = os.path.dirname(os.path.abspath(__file__))
 man = pd.read_csv(os.path.join(here, "frozen_manifest.csv")).fillna({"regions": ""})
@@ -49,9 +56,19 @@ cfg = {"placeholder": a.eval is None, "model_file": a.model_file, "model_name": 
        "quality": {"sharp_min": 50.0, "bright_min": 60.0, "bright_max": 200.0, "clip_max": 0.20}}   # ~1st/99th percentiles of 333 DermaCon-IN training photos (6 Dec)
 if a.eval:
     ev = json.load(open(a.eval))
-    cfg["site_lambda"] = {h: float(np.median([v["lambda"] for v in ev["site"][h].values()])) for h in ("main", "sub", "fine")}
-    fb = ev["fallback"].values()
-    cfg["thresholds"] = {"fine": float(np.median([x["t_fine"] for x in fb])), "sub": float(np.median([x["t_sub"] for x in fb]))}
+    if a.fold is not None:
+        k = str(a.fold)
+        cfg["site_lambda"] = {h: float(ev["site"][h][k]["lambda"]) for h in ("main", "sub", "fine")}
+        fbk = ev["fallback"][k]
+        cfg["thresholds"] = {"fine": float(fbk["t_fine"]), "sub": float(fbk["t_sub"])}
+        cfg["source"] = {"eval": os.path.basename(a.eval), "fold": int(a.fold),
+                         "fallback_target_met_on_val": bool(fbk["target_met_on_val"])}
+    else:
+        cfg["site_lambda"] = {h: float(np.median([v["lambda"] for v in ev["site"][h].values()])) for h in ("main", "sub", "fine")}
+        fb = ev["fallback"].values()
+        cfg["thresholds"] = {"fine": float(np.median([x["t_fine"] for x in fb])), "sub": float(np.median([x["t_sub"] for x in fb]))}
+if a.site_lambda is not None:
+    cfg["site_lambda"] = {h: a.site_lambda for h in ("main", "sub", "fine")}
 out = os.path.join(os.path.dirname(here), "app", "model", "config.json")
 json.dump(cfg, open(out, "w"), indent=0)
 print("wrote", out, "(placeholder values)" if cfg["placeholder"] else "", "lambda", cfg["site_lambda"], "thr", cfg["thresholds"])

@@ -1,7 +1,7 @@
 {
-"placeholder": true,
-"model_file": "model.onnx",
-"model_name": "SKIN.AI v2",
+"placeholder": false,
+"model_file": "prop_mnv3_fold2_fp16.onnx",
+"model_name": "SKIN.AI v2 (FP16, research prototype)",
 "input_size": 384,
 "mean": [
 0.485,
@@ -882,18 +882,23 @@ null
 ]
 },
 "site_lambda": {
-"main": 0.5,
-"sub": 0.5,
-"fine": 0.5
+"main": 0.0,
+"sub": 0.0,
+"fine": 0.0
 },
 "thresholds": {
-"fine": 0.6,
-"sub": 0.5
+"fine": 0.95,
+"sub": 0.9
 },
 "quality": {
 "sharp_min": 50.0,
 "bright_min": 60.0,
 "bright_max": 200.0,
 "clip_max": 0.2
+},
+"source": {
+"eval": "prop_mnv3_eval.json",
+"fold": 2,
+"fallback_target_met_on_val": true
 }
 }
