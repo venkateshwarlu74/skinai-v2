@@ -122,7 +122,8 @@ def compare(B):
     import compare as K  # reuse the pre-specified statistics (McNemar exact, patient-cluster bootstrap)
     img, Ps = load_swin()
     out = {}
-    for tag in ("prop_mnv3", "base_mnv3", "abl_flatla_mnv3", "prop_mnv4m", "prop_effb0"):
+    for tag in ("prop_mnv3", "base_mnv3", "abl_flatla_mnv3", "prop_mnv4m", "prop_effb0",
+                "fm_dinov2_b", "fm_dinov2_l", "fm_monet", "fm_biomedclip"):   # fm_*: frozen-probe baselines
         rd = os.path.join(ROOT, "results", "runs_local", tag)
         if not glob.glob(os.path.join(rd, "preds_fold*_test.csv")):
             continue

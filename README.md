@@ -22,6 +22,7 @@ fold (5-fold stratified group k-fold by subject, seed 42). No labels are include
 | `code/subgroups.py` | Monk skin tone and tinea-family analyses |
 | `code/predict_external.py`, `code/passion_metrics.py` | PASSION external validation |
 | `code/swin_benchmark.py` | head-to-head with the released DermaCon-IN Swin-B checkpoint |
+| `code/fm_features.py`, `code/fm_probe.py`, `code/compare_fm.py` | post hoc linear probes on frozen foundation-model features (BiomedCLIP, DINOv2-B/L, MONET) and paired comparison |
 | `code/quality_gate_eval.py` | evaluation of the app's image-quality gate |
 | `code/export_deploy.py`, `code/count_params.py` | ONNX FP32/FP16/INT8 export, phone benchmark merge |
 | `code/export_app_config.py` | app configuration (classes, site priors, thresholds, quality gate) |
