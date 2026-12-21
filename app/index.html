@@ -67,7 +67,9 @@
 </section>
 
 <footer class="small">Model trained on DermaCon-IN (CC BY-NC-SA 4.0). Research prototype — not a medical device.</footer>
-<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+<!-- ONNX Runtime Web 1.20.1: local copy first (works offline), CDN fallback -->
+<script src="vendor/ort/ort.min.js"></script>
+<script>if(!window.ort){window.__ortCdn=true;document.write('<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"><\/script>');}</script>
 <script src="app.js"></script>
 </body>
 </html>

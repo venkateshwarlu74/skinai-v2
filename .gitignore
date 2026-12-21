@@ -4,3 +4,4 @@
 cache/
 data_external/
 __pycache__/
+app/vendor/

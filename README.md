@@ -27,7 +27,7 @@ fold (5-fold stratified group k-fold by subject, seed 42). No labels are include
 | `code/export_deploy.py`, `code/count_params.py` | ONNX FP32/FP16/INT8 export, phone benchmark merge |
 | `code/export_app_config.py` | app configuration (classes, site priors, thresholds, quality gate) |
 | `tools/kaggle_launch.py` | builds the Kaggle kernels used for training (T4 GPU) |
-| `app/` | progressive web app (ONNX Runtime Web); place your own `model/model.onnx` |
+| `app/` | progressive web app (ONNX Runtime Web); place your own `model/model.onnx`; run `python app/get_ort_offline.py` to work offline (otherwise ONNX Runtime Web loads from the CDN) |
 
 ## Typical run
 ```

@@ -13,6 +13,7 @@ async function init() {
   S.cfg = await (await fetch("model/config.json")).json();
   S.edu = await (await fetch("edu.json")).json();
   try {
+    if (!window.__ortCdn) ort.env.wasm.wasmPaths = new URL("vendor/ort/", location.href).href;  // offline: wasm files served with the app
     ort.env.wasm.numThreads = Math.min(4, navigator.hardwareConcurrency || 1);
     S.session = await ort.InferenceSession.create("model/" + S.cfg.model_file, { executionProviders: ["wasm"] });
     $("modelBadge").textContent = S.cfg.model_name;
